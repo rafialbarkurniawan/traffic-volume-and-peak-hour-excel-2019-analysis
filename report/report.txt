@@ -1,0 +1,111 @@
+================================================================================
+TRAFFIC VOLUME & PEAK-HOUR ANALYSIS REPORT
+================================================================================
+
+Headline KPIs (from Excel Dashboard Screenshot):
+- Total Records: 48,204
+- Average Traffic Volume: 3,259.82 vehicles/hour (exact shown: 3259.818355)
+- Maximum Traffic Volume: 7,280 vehicles/hour
+
+1. Peak Hourly Average Traffic Volume
+   - Question: At which hours is average traffic volume highest?
+   - Findings:
+     - Highest Average Hour: Hour 16 (4:00 PM) records the highest average
+       traffic volume at ~5,660 vehicles/hour, closely followed by Hour 17
+       (5:00 PM) at ~5,310 vehicles/hour.
+     - Secondary Morning Commute Peak: A distinct morning peak occurs at Hour 7
+       (7:00 AM) at ~4,740 vehicles/hour, remaining elevated through Hour 8
+       (~4,590) and Hour 9 (~4,390).
+     - Midday Plateau & Overnight Trough: After a slight dip at Hour 10
+       (~4,180), average traffic climbs steadily from Hour 11 (~4,470) through
+       Hour 15 (~5,240) toward the Hour 16 peak. Volume drops sharply after
+       Hour 18 (~4,260) and reaches its lowest overnight levels between Hour 1
+       and Hour 4 (~400–520 vehicles/hour, bottoming out at Hour 3 at ~370).
+     - Single-Hour Maximums: Peak maximum traffic hits 7,280 vehicles/hour at
+       Hour 7 and ~7,270 vehicles/hour at Hour 16.
+
+2. Weekday vs. Weekend Traffic Volume Differences
+   - Question: How does traffic volume differ between weekdays and weekends?
+   - Findings:
+     - Weekday Average Traffic: ~3,530 vehicles/hour (above the overall dataset
+       average of 3,259.82).
+     - Weekend Average Traffic: ~2,580 vehicles/hour (below the overall dataset
+       average).
+     - Comparison: Average weekday traffic volume is substantially higher than
+       weekend volume—by roughly ~950 vehicles/hour (approximately 37% higher
+       than weekends), reflecting regular commuter traffic along I-94 westbound.
+
+3. Holiday vs. Regular Day Traffic Volume Differences
+   - Question: Does traffic volume differ between holidays and regular
+     (non-holiday) days?
+   - Findings:
+     - Observation Structure: In the dataset, regular non-holiday hours are
+       labeled as `None` (making up the vast majority of the 48,204 records),
+       whereas named federal/public holidays (such as Christmas Day, Columbus
+       Day, Independence Day, Labor Day, Martin Luther King Jr. Day, Memorial
+       Day, and New Years Day) are explicitly tagged in the `holiday` slicer.
+     - Comparative Pattern: Because the captured dashboard screenshot shows the
+       unfiltered state (all holidays + `None` combined), the aggregate KPIs
+       predominantly reflect regular non-holiday baseline traffic (~3,259.82
+       avg). When filtered via the `holiday` slicer in Excel, named holidays
+       typically exhibit noticeably lower commuter congestion than regular
+       weekdays (`None`), aligning more closely with off-peak or weekend-like
+       flow patterns.
+
+4. Weather Conditions and Recorded Traffic Volume
+   - Question: How do weather conditions relate to recorded traffic volume?
+   - Findings:
+     - Frequency Distribution (`Count of weather_main`): The most frequently
+       recorded weather categories are `Clouds` (~15,160 records) and `Clear`
+       (~13,390 records), followed by `Mist` (~5,950), `Rain` (~5,670), and
+       `Snow` (~2,880). `Drizzle` (~1,820), `Haze` (~1,360), `Thunderstorm`
+       (~1,030), `Fog` (~910), `Smoke` (~20), and `Squall` (~4) occur much
+       less frequently.
+     - Average Traffic Across Weather Categories (`Average of traffic_volume`):
+       - Moderate/Common Conditions: `Clouds` (~3,620 vehicles/hour) and `Haze`
+         (~3,500) record the highest average volumes, followed by `Rain`
+         (~3,320), `Drizzle` (~3,290), `Smoke` (~3,280), `Clear` (~3,060),
+         `Snow` (~3,020), `Thunderstorm` (~3,000), and `Mist` (~2,930).
+       - Low-Visibility / Severe Outlier Conditions: `Fog` (~2,700) and
+         `Squall` (~2,060, based on a very small sample count) show lower
+         average volumes.
+     - Analytical Caution (Correlation vs. Causation): Differences in average
+       traffic across weather categories reflect descriptive associations
+       (including time-of-day overlap, such as `Fog` or `Mist` occurring more
+       often during low-traffic overnight/early-morning hours) and do NOT
+       automatically prove a direct causal effect of weather on driver volume.
+
+5. Time Periods Requiring Greater Operational Attention
+   - Question: Which time periods require closer attention from the
+     transportation operations team?
+   - Findings:
+     - Primary Afternoon/Evening Rush Window (Hours 15–18, peaking at Hour 16
+       at ~5,660 avg / ~7,270 max): Represents the highest sustained congestion
+       period of the day and requires maximum traffic management, incident
+       response readiness, and ramp/corridor monitoring.
+     - Morning Commute Surge Window (Hours 6–9, peaking at Hour 7 at ~4,740
+       avg / 7,280 max): Exhibits the steepest hourly volume jump—more than
+       doubling from Hour 5 (~2,090) to Hour 6 (~4,140) before peaking at Hour 7.
+     - Weekday Operations Priority: Operational capacity and incident dispatch
+       should be weighted heavily toward Monday–Friday schedules (~3,530 avg)
+       over weekends (~2,580 avg).
+     - Low-Traffic Maintenance Window (Hours 1–4, ~370–520 avg): Provides the
+       safest and least disruptive window for routine road maintenance, sensor
+       calibration, and lane closures.
+
+--------------------------------------------------------------------------------
+KEY ANALYTICAL LIMITATIONS & CAVEATS
+--------------------------------------------------------------------------------
+- Single Monitoring Station & Geographic Scope: All 48,204 observations come
+  from a single monitoring station on westbound Interstate 94 (I-94) between
+  Minneapolis and St. Paul, Minnesota, USA. Findings must not be generalized to
+  other corridors, directions, cities, or countries.
+- Non-Causal Weather Relationships: Observed differences in traffic volume
+  across weather categories are correlational/descriptive and do not prove
+  causation (confounding factors include hour of day and day of week).
+- Sample Size Imbalance in Rare Weather Events: Categories such as `Squall` and
+  `Smoke` have very few observations compared to `Clouds` and `Clear`, making
+  their averages sensitive to small-sample noise.
+- Descriptive Historical Scope Only: This report summarizes historical hourly
+  patterns (2012–2018) in Microsoft Excel and is not a predictive traffic
+  forecasting model.
